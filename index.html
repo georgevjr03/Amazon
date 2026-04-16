@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>George Varughese — Amazon BIE Internship Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --amz-orange: #FF9900;
+    --amz-dark: #131921;
+    --amz-navy: #1A2744;
+    --amz-blue: #1A73E8;
+    --amz-mid: #232F3E;
+    --accent: #FF9900;
+    --accent2: #00A8E1;
+    --bg: #F4F6FA;
+    --white: #FFFFFF;
+    --text: #1A1A2E;
+    --muted: #5A6478;
+    --border: #D0D8E8;
+    --card: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #131921 0%, #1A2744 45%, #232F3E 70%, #131921 100%);
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,153,0,0.12) 0%, transparent 70%);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -200px; left: -100px;
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,168,225,0.07) 0%, transparent 70%);
+  }
+
+  .grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-content { position: relative; z-index: 2; max-width: 900px; }
+
+  .role-tag {
+    display: inline-block;
+    background: rgba(255,153,0,0.15);
+    border: 1px solid rgba(255,153,0,0.4);
+    color: var(--amz-orange);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 2px;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(52px, 8vw, 96px);
+    font-weight: 800;
+    line-height: 0.95;
+    color: white;
+    letter-spacing: -2px;
+    margin-bottom: 12px;
+  }
+
+  .hero h1 span { color: var(--amz-orange); }
+
+  .hero-sub {
+    font-size: 20px;
+    color: rgba(255,255,255,0.7);
+    font-weight: 300;
+    margin-bottom: 40px;
+    max-width: 600px;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255,255,255,0.85);
+    font-size: 14px;
+  }
+
+  .meta-dot {
+    width: 8px; height: 8px;
+    background: var(--amz-orange);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .hero-stats {
+    position: absolute;
+    right: 60px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .stat-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 20px 28px;
+    border-radius: 4px;
+    backdrop-filter: blur(10px);
+    text-align: center;
+    min-width: 160px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .stat-card:nth-child(1) { animation-delay: 0.2s; }
+  .stat-card:nth-child(2) { animation-delay: 0.35s; }
+  .stat-card:nth-child(3) { animation-delay: 0.5s; }
+
+  .stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--amz-orange);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-top: 4px;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* NAV BAR */
+  .nav {
+    background: var(--amz-dark);
+    display: flex;
+    gap: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 3px solid var(--amz-orange);
+  }
+
+  .nav a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 16px 28px;
+    transition: all 0.2s;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -3px;
+  }
+
+  .nav a:hover { color: white; background: rgba(255,255,255,0.06); border-bottom-color: var(--amz-orange); }
+
+  /* SECTIONS */
+  section { padding: 80px 60px; }
+  section:nth-child(even) { background: white; }
+
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--amz-orange);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 44px;
+    font-weight: 800;
+    color: var(--amz-navy);
+    line-height: 1;
+    margin-bottom: 40px;
+    letter-spacing: -1px;
+  }
+
+  .max-w { max-width: 1100px; margin: 0 auto; }
+
+  /* POSITIONING STATEMENT */
+  .position-box {
+    background: linear-gradient(135deg, var(--amz-dark), var(--amz-navy));
+    color: white;
+    padding: 48px 56px;
+    border-radius: 4px;
+    border-left: 6px solid var(--amz-orange);
+    margin-bottom: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .position-box::before {
+    content: '"';
+    position: absolute;
+    right: 40px; top: -20px;
+    font-size: 200px;
+    color: rgba(255,255,255,0.04);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .position-box p {
+    font-size: 20px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.9);
+    max-width: 800px;
+  }
+
+  .position-box strong { color: var(--amz-orange); font-weight: 600; }
+
+  /* SKILLS GRID */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--amz-navy);
+    padding: 28px;
+    border-radius: 2px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .skill-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(19,25,33,0.1); }
+
+  .skill-icon {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, var(--amz-dark), var(--amz-blue));
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    font-size: 18px;
+  }
+
+  .skill-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--amz-navy);
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+  }
+
+  .skill-card p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+
+  .tag {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--amz-navy);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 2px;
+    letter-spacing: 0.5px;
+  }
+
+  /* EXPERIENCE */
+  .exp-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 0 40px;
+    margin-bottom: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .exp-item:last-child { border-bottom: none; }
+
+  .exp-left { text-align: right; padding-top: 4px; }
+
+  .exp-date {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--amz-orange);
+    letter-spacing: 1px;
+  }
+
+  .exp-company { font-size: 13px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+
+  .exp-dot {
+    width: 12px; height: 12px;
+    background: var(--amz-dark);
+    border-radius: 50%;
+    border: 3px solid var(--amz-orange);
+    margin: 8px auto 0;
+    position: relative;
+  }
+
+  .exp-right h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--amz-navy);
+    margin-bottom: 12px;
+  }
+
+  .exp-right ul { padding-left: 20px; }
+  .exp-right ul li { font-size: 15px; color: var(--text); margin-bottom: 8px; line-height: 1.6; }
+  .exp-right ul li strong { color: var(--amz-navy); }
+
+  /* ACHIEVEMENTS */
+  .achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .achievement-card {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 28px 32px;
+    border-radius: 2px;
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 20px;
+    align-items: start;
+    transition: box-shadow 0.2s;
+  }
+
+  .achievement-card:hover { box-shadow: 0 8px 24px rgba(19,25,33,0.08); }
+
+  .ach-icon {
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, var(--amz-dark), var(--amz-navy));
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+
+  .ach-body h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--amz-navy);
+    margin-bottom: 6px;
+  }
+
+  .ach-body p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+  /* LP TABLE */
+  .lp-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+  }
+
+  .lp-table th {
+    background: var(--amz-dark);
+    color: white;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 14px 20px;
+    text-align: left;
+  }
+
+  .lp-table td {
+    padding: 14px 20px;
+    font-size: 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  .lp-table tr:nth-child(even) td { background: var(--bg); }
+  .lp-table td:first-child { color: var(--amz-orange); font-weight: 700; font-family: 'Barlow Condensed', sans-serif; font-size: 15px; letter-spacing: 0.5px; }
+  .lp-table td:nth-child(2) { color: var(--text); }
+
+  /* METRIC HIGHLIGHT */
+  .metric-highlight {
+    background: linear-gradient(90deg, var(--amz-dark), var(--amz-navy));
+    color: white;
+    padding: 40px 56px;
+    border-radius: 2px;
+    display: flex;
+    gap: 60px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin: 40px 0;
+  }
+
+  .metric-item { text-align: center; }
+
+  .metric-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 56px;
+    font-weight: 800;
+    color: var(--amz-orange);
+    line-height: 1;
+  }
+
+  .metric-label { font-size: 12px; color: rgba(255,255,255,0.65); text-transform: uppercase; letter-spacing: 2px; margin-top: 6px; }
+
+  .metric-divider { width: 1px; height: 80px; background: rgba(255,255,255,0.15); }
+
+  /* MAP TABLE */
+  .map-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+  }
+
+  .map-table th {
+    background: var(--amz-navy);
+    color: white;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 14px 20px;
+    text-align: left;
+  }
+
+  .map-table td {
+    padding: 14px 20px;
+    font-size: 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  .map-table tr:nth-child(even) td { background: var(--bg); }
+  .map-table td:first-child { color: var(--muted); font-weight: 500; }
+  .map-table td:nth-child(2) { color: var(--text); }
+  .map-table td:last-child { color: var(--amz-blue); font-weight: 600; }
+
+  /* FOOTER */
+  footer {
+    background: var(--amz-dark);
+    color: rgba(255,255,255,0.7);
+    text-align: center;
+    padding: 48px 60px;
+    font-size: 14px;
+  }
+
+  footer strong { color: white; }
+  footer a { color: var(--amz-orange); text-decoration: none; }
+
+  /* CTA */
+  .cta-box {
+    background: var(--amz-dark);
+    color: white;
+    padding: 56px;
+    border-radius: 2px;
+    text-align: center;
+  }
+
+  .cta-box h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 40px;
+    font-weight: 800;
+    margin-bottom: 16px;
+  }
+
+  .cta-box p { font-size: 17px; color: rgba(255,255,255,0.75); margin-bottom: 32px; }
+
+  .cta-btn {
+    display: inline-block;
+    background: var(--amz-orange);
+    color: var(--amz-dark);
+    text-decoration: none;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 16px 48px;
+    border-radius: 2px;
+    margin: 8px;
+    transition: background 0.2s;
+  }
+
+  .cta-btn:hover { background: #e68900; }
+  .cta-btn.secondary { background: transparent; border: 2px solid rgba(255,255,255,0.3); color: white; }
+  .cta-btn.secondary:hover { border-color: var(--amz-orange); color: var(--amz-orange); }
+
+  @media (max-width: 900px) {
+    .hero { padding: 60px 30px; min-height: auto; }
+    .hero-stats { position: relative; right: auto; top: auto; transform: none; flex-direction: row; flex-wrap: wrap; margin-top: 48px; }
+    .skills-grid, .achievements-grid { grid-template-columns: 1fr; }
+    .exp-item { grid-template-columns: 1fr; }
+    .exp-left { text-align: left; }
+    section { padding: 60px 30px; }
+    .metric-highlight { padding: 32px; }
+    .metric-divider { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="grid-bg"></div>
+  <div class="hero-content">
+    <div class="role-tag">Application Portfolio — Amazon UAE · Job ID: 10392627</div>
+    <h1>GEORGE<br><span>VARUGHESE</span></h1>
+    <p class="hero-sub">Business Intelligence Engineer Intern 2026<br>AWS EMEA SARL · Abu Dhabi, UAE</p>
+    <div class="hero-meta">
+      <div class="meta-item"><span class="meta-dot"></span>UAE Resident · Dubai · Immediate Start</div>
+      <div class="meta-item"><span class="meta-dot"></span>B.Tech Computer Science & Engineering · AWS Certified</div>
+      <div class="meta-item"><span class="meta-dot"></span>georgevjr03@gmail.com · +971 50 938 2514</div>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-card">
+      <div class="stat-num">15%→&lt;2%</div>
+      <div class="stat-label">Data Error Rate<br>Reduction · 6 Weeks</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">7×</div>
+      <div class="stat-label">Data Quality<br>Improvement Factor</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Global Competitive<br>Programme Selections</div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#positioning">Positioning</a>
+  <a href="#lp">Leadership Principles</a>
+  <a href="#skills">Skills Match</a>
+  <a href="#experience">Experience</a>
+  <a href="#achievements">Credentials</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<!-- POSITIONING -->
+<section id="positioning">
+  <div class="max-w">
+    <div class="section-label">My Candidacy</div>
+    <div class="section-title">Built for Amazon's<br>BI Engineering Standard</div>
+    <div class="position-box">
+      <p>I bring <strong>active production data engineering experience</strong> for government-sector clients in the UAE and Saudi Arabia — SQL pipelines, data integrity systems, API integrations, and measurable impact. I have been shaped by the operating culture of a <strong>MIT-founded US startup</strong>, and selected by McKinsey, Oxford, and Harvard's HPAIR for analytical rigour. I am a UAE resident who genuinely understands this market. And I find Amazon's customer-obsessed, data-driven approach to building at scale to be exactly the kind of mission worth dedicating serious engineering effort to.</p>
+    </div>
+
+    <div class="metric-highlight">
+      <div class="metric-item">
+        <div class="metric-num">15%→&lt;2%</div>
+        <div class="metric-label">Database Error Rate Reduction<br>Emdad HR · Riyadh · 6 Weeks</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">500+</div>
+        <div class="metric-label">Live Government Records<br>Managed in Production</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">0</div>
+        <div class="metric-label">Downtime During<br>Full System Rebuild</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">3</div>
+        <div class="metric-label">Globally Competitive<br>Programme Selections · 2025</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP PRINCIPLES -->
+<section id="lp">
+  <div class="max-w">
+    <div class="section-label">Cultural Alignment</div>
+    <div class="section-title">Amazon's Leadership Principles<br>— My Evidence</div>
+    <p style="font-size:16px; color:var(--muted); margin-bottom:32px; max-width:720px;">Amazon's Leadership Principles are not a list I memorised. They are descriptions of how I have already operated under pressure. Each one below maps to a specific, verifiable moment.</p>
+
+    <table class="lp-table">
+      <thead>
+        <tr>
+          <th>Leadership Principle</th>
+          <th>My Demonstrated Evidence</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Customer Obsession</td>
+          <td>At Emdad HR, deployed to fix a live government system affecting 500+ employees. My first question was not "what is wrong with the code" — it was "who is affected and what do they need." That ordering drove the 7× quality improvement.</td>
+        </tr>
+        <tr>
+          <td>Dive Deep</td>
+          <td>The 15% error rate at Emdad had three distinct root causes in the ingestion pipeline. I found all three. I did not accept the surface diagnosis. Each error class was independently confirmed eliminated before sign-off.</td>
+        </tr>
+        <tr>
+          <td>Bias for Action</td>
+          <td>Arrived at the Emdad system failure: no documentation, no handover, live production system. No time to wait for more information. I acted, diagnosed, rebuilt, and delivered within six weeks — with zero downtime.</td>
+        </tr>
+        <tr>
+          <td>Insist on Highest Standards</td>
+          <td>McKinsey Forward Programme, Oxford ML Summer School, HPAIR Harvard Delegate — three globally competitive selections from thousands of applicants. I hold myself to those standards in every technical environment I enter.</td>
+        </tr>
+        <tr>
+          <td>Learn and Be Curious</td>
+          <td>My technical profile spans SQL databases, IT infrastructure, ML pipelines, and cloud systems. Oxford ML School and AWS certification reflect self-directed investment. At Maura, I built production AI systems in a domain I had no prior experience in — and delivered.</td>
+        </tr>
+        <tr>
+          <td>Earn Trust</td>
+          <td>At Maura (MIT startup), I coordinated with clients across UAE, Sweden, and the US — different time zones, different expectations. Maintained trust through clear communication, documented everything, delivered on every commitment.</td>
+        </tr>
+        <tr>
+          <td>Are Right, A Lot</td>
+          <td>Root-cause analysis at Emdad correctly identified all three error categories. Post-incident documentation confirmed the diagnosis was complete. Rebuilt pipeline has operated at under 2% error rate since deployment.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- SKILLS MATCH -->
+<section id="skills">
+  <div class="max-w">
+    <div class="section-label">Role Alignment</div>
+    <div class="section-title">Skills Match to<br>Amazon BIE Requirements</div>
+
+    <table class="map-table" style="margin-bottom:48px;">
+      <thead>
+        <tr>
+          <th>Amazon BIE Requirement</th>
+          <th>My Demonstrated Capability</th>
+          <th>Evidence</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Analytical solutions with data integrity</td>
+          <td>Built and rebuilt SQL-based data pipelines for 500+ live government records; achieved 7× quality improvement in 6 weeks</td>
+          <td>Emdad HR · Riyadh</td>
+        </tr>
+        <tr>
+          <td>High-quality code to retrieve & analyse data</td>
+          <td>Production Python and SQL for data ingestion, transformation, validation, and reporting; API integration engineering at Reach Group</td>
+          <td>Reach Group · Emdad · Maura</td>
+        </tr>
+        <tr>
+          <td>Root cause analysis of business problems</td>
+          <td>Identified three distinct error categories in government system failure; rebuilt logic at each level with independent validation</td>
+          <td>Emdad Human Resources</td>
+        </tr>
+        <tr>
+          <td>Reporting, dashboards & automated metrics</td>
+          <td>Built KPI dashboards and operational reporting frameworks for enterprise GCC clients; metrics tracking infrastructure at Maura</td>
+          <td>Reach Group · Maura</td>
+        </tr>
+        <tr>
+          <td>SQL experience (basic qualification)</td>
+          <td>Active MSSQL, PostgreSQL, MySQL schema management; complex query writing; data integrity & validation in production</td>
+          <td>Reach Group · Emdad · Academic</td>
+        </tr>
+        <tr>
+          <td>BI / visualisation tools (Tableau, QuickSight)</td>
+          <td>AWS Certified (includes QuickSight awareness); dashboard design across reporting frameworks; data visualisation tooling</td>
+          <td>AWS Certification · All roles</td>
+        </tr>
+        <tr>
+          <td>Documentation & best practices</td>
+          <td>SOPs, incident reports, root-cause analysis docs, system architecture diagrams, handover materials — actively produced across all roles</td>
+          <td>All current roles</td>
+        </tr>
+        <tr>
+          <td>Ambiguity & fast-paced environment</td>
+          <td>Built production systems from blank slate at MIT-founded startup; operated across UAE, Sweden, US with no safety net</td>
+          <td>Maura (MIT-Founded Startup)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">🗄️</div>
+        <h3>SQL & Database Engineering</h3>
+        <p>Active production SQL across MySQL, PostgreSQL, MSSQL, and SQLite. Schema design, complex query writing, data validation logic, and integrity maintenance for live government systems.</p>
+        <div class="skill-tags">
+          <span class="tag">MySQL</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">MSSQL</span>
+          <span class="tag">Schema Design</span>
+          <span class="tag">Data Validation</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">📊</div>
+        <h3>Data Pipelines & ETL</h3>
+        <p>Built ingestion, transformation, and validation pipelines from scratch. Rebuilt mission-critical government API integration — 15% to under 2% error rate, zero downtime.</p>
+        <div class="skill-tags">
+          <span class="tag">ETL Pipelines</span>
+          <span class="tag">Python (Pandas)</span>
+          <span class="tag">API Integration</span>
+          <span class="tag">Data Integrity</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">☁️</div>
+        <h3>AWS Cloud & BI Infrastructure</h3>
+        <p>AWS Certified Cloud Practitioner — EC2, S3, RDS, Lambda, VPC, IAM. Cloud-native data service awareness directly relevant to Amazon's internal BI tooling and QuickSight.</p>
+        <div class="skill-tags">
+          <span class="tag">AWS Certified</span>
+          <span class="tag">S3 / RDS</span>
+          <span class="tag">Lambda</span>
+          <span class="tag">QuickSight</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🔍</div>
+        <h3>Analytical Problem Solving</h3>
+        <p>McKinsey Forward Programme — globally competitive analytical selection. Root-cause analysis, structured decision frameworks, and operational thinking applied to complex data system failures.</p>
+        <div class="skill-tags">
+          <span class="tag">Root Cause Analysis</span>
+          <span class="tag">McKinsey Forward</span>
+          <span class="tag">Decision Frameworks</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🚀</div>
+        <h3>US Engineering Culture & Ownership</h3>
+        <p>Maura (MIT-founded AI startup, US company culture) — built production Graph RAG systems from zero with no codebase, no documentation. Cross-timezone coordination: UAE, Sweden, USA.</p>
+        <div class="skill-tags">
+          <span class="tag">MIT-Founded Startup</span>
+          <span class="tag">Production Ownership</span>
+          <span class="tag">US Culture</span>
+          <span class="tag">Graph RAG</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🌍</div>
+        <h3>UAE Resident — Amazon's Home Market</h3>
+        <p>UAE resident with active professional engagements in Dubai and Riyadh. Deep understanding of regional enterprise operations, GCC market dynamics, and the e-commerce growth context driving Amazon's UAE expansion.</p>
+        <div class="skill-tags">
+          <span class="tag">UAE Resident</span>
+          <span class="tag">GCC Market Aware</span>
+          <span class="tag">Immediate Start</span>
+          <span class="tag">Abu Dhabi / Dubai</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="max-w">
+    <div class="section-label">Professional Record</div>
+    <div class="section-title">Experience</div>
+
+    <div class="exp-item">
+      <div class="exp-left">
+        <div class="exp-date">MAY 2025 – PRESENT</div>
+        <div class="exp-company">Reach Group<br>Dubai, UAE</div>
+        <div class="exp-dot"></div>
+      </div>
+      <div class="exp-right">
+        <h3>IT Systems & Data Engineer — Government Sector Clients</h3>
+        <ul>
+          <li><strong>Primary data pipeline engineer for UAE government-sector clients:</strong> building and maintaining SQL-based data pipelines for 500+ active production records — data integrity, error handling, and consistent system performance under operational pressure.</li>
+          <li>Designed and deployed API integrations connecting government platforms to internal systems — authentication, transformation, error handling, and monitoring across distributed environments.</li>
+          <li>Built proactive infrastructure monitoring and KPI reporting dashboards across multiple client sites — the same discipline required for Amazon's BI reporting cadence.</li>
+          <li>Produced comprehensive technical documentation: SOPs, incident logs, data-flow diagrams, configuration records — meeting the documentation rigour Amazon's BI team demands.</li>
+          <li>Direct engagement with government agency stakeholders: gathering technical requirements, troubleshooting escalated issues, coordinating delivery of fixes and updates.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-left">
+        <div class="exp-date">OCT 2025 – PRESENT</div>
+        <div class="exp-company">Emdad Human Resources<br>Riyadh, KSA (Remote)</div>
+        <div class="exp-dot"></div>
+      </div>
+      <div class="exp-right">
+        <h3>Data Systems Engineer (Sole Technical Lead) — Mission-Critical Remediation</h3>
+        <ul>
+          <li><strong>Deployed as sole technical lead on a government system failure:</strong> live API integration serving 500+ employee records, 15% data error rate, no documentation, active production use. Immediate root-cause analysis required.</li>
+          <li><strong>7× data quality improvement in 6 weeks:</strong> identified three distinct error categories in the ingestion pipeline, rebuilt validation and processing logic from scratch, reduced error rate from 15% to under 2%. Zero downtime throughout.</li>
+          <li>Rebuilt the full pipeline architecture: ingestion logic, transformation rules, validation checks, error handling — then confirmed each error class independently eliminated before sign-off.</li>
+          <li>Produced full post-incident documentation: incident report, root-cause analysis, SOPs, architecture notes, and handover materials — enabling the client IT team to operate independently.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-left">
+        <div class="exp-date">AUG 2023 – JUN 2024</div>
+        <div class="exp-company">Maura (MIT-Founded AI Startup)<br>San Francisco, USA [Remote]</div>
+        <div class="exp-dot"></div>
+      </div>
+      <div class="exp-right">
+        <h3>Technical Support Developer — US Engineering Culture, Production AI Systems</h3>
+        <ul>
+          <li><strong>Built production Graph RAG systems from first principles</strong> in a US-culture technology startup with MIT founding heritage — no existing codebase, no documentation, full ownership and self-direction. This is the operating tempo Amazon's internship demands.</li>
+          <li>Designed and maintained evaluation and metrics frameworks to track AI system performance — directly analogous to the analytical infrastructure Amazon's BI engineers build.</li>
+          <li>Cross-timezone coordination across UAE, Sweden, and the USA — systematic fault-finding methodology, structured incident documentation, consistent delivery.</li>
+          <li>Operated inside US engineering culture: documentation discipline, technical ownership, shipping things that work without being prompted.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="max-w">
+    <div class="section-label">Credentials & Achievements</div>
+    <div class="section-title">What Sets Me Apart<br>as an Amazon Candidate</div>
+    <div class="achievements-grid">
+      <div class="achievement-card">
+        <div class="ach-icon">🏛️</div>
+        <div class="ach-body">
+          <h3>McKinsey Forward Programme</h3>
+          <p>Globally competitive selection. Rigorous analytical problem-solving, structured decision frameworks, and operational thinking — directly applicable to the BI Engineer's core mandate: turning data into business-relevant decisions.</p>
+        </div>
+      </div>
+      <div class="achievement-card">
+        <div class="ach-icon">🎓</div>
+        <div class="ach-body">
+          <h3>HPAIR Harvard Delegate 2025</h3>
+          <p>Selected by Harvard College Project for Asian and International Relations from thousands of global applicants. Engaged with global industry leaders. Reflects the cross-industry professional calibre Amazon's internship programme selects for.</p>
+        </div>
+      </div>
+      <div class="achievement-card">
+        <div class="ach-icon">🤖</div>
+        <div class="ach-body">
+          <h3>Oxford ML Summer School (OxML 2025)</h3>
+          <p>Competitively admitted to Oxford's ML programme — Generative AI, Representation Learning, and ML Fundamentals. Signals technical depth and the ability to operate in high-performance, precision-driven environments.</p>
+        </div>
+      </div>
+      <div class="achievement-card">
+        <div class="ach-icon">☁️</div>
+        <div class="ach-body">
+          <h3>AWS Certified Cloud Practitioner</h3>
+          <p>Certified in cloud infrastructure, data services, and system architecture — EC2, S3, RDS, Lambda, VPC, IAM. Directly relevant to Amazon's cloud-native BI stack and QuickSight analytics tooling.</p>
+        </div>
+      </div>
+      <div class="achievement-card">
+        <div class="ach-icon">🔬</div>
+        <div class="ach-body">
+          <h3>Summer Research — NIT Trichy</h3>
+          <p>Research in Computer Vision & Image Processing under Dr. M. Sridevi at the National Institute of Technology Trichy. Applied rigorous data processing and documentation standards to a publishable research problem.</p>
+        </div>
+      </div>
+      <div class="achievement-card">
+        <div class="ach-icon">🏫</div>
+        <div class="ach-body">
+          <h3>B.Tech — Computer Science & Engineering</h3>
+          <p>IIIT Kottayam (2021–2025). Relevant coursework: Databases, Data Structures, Algorithms, Statistics, Machine Learning, Cloud Computing, Networking. 95% in Mathematics & Science at senior secondary (CBSE, GEMS Sharjah).</p>
+        </div>
+      </div>
+      <div class="achievement-card">
+        <div class="ach-icon">🏷️</div>
+        <div class="ach-body">
+          <h3>Meta Developer Certification</h3>
+          <p>Professional-grade software engineering and development standards. Complements the production engineering discipline developed at Maura and in current data engineering roles.</p>
+        </div>
+      </div>
+      <div class="achievement-card">
+        <div class="ach-icon">🌏</div>
+        <div class="ach-body">
+          <h3>UAE Resident · Immediate Availability</h3>
+          <p>Valid UAE Residence Visa — available for immediate in-person work at Amazon's Abu Dhabi offices and across all UAE sites. UAE Driving License. Comfortable with background checks. No criminal record.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT CTA -->
+<section id="contact" style="background: var(--amz-dark); padding: 80px 60px;">
+  <div class="max-w">
+    <div class="cta-box" style="background: transparent; border: 1px solid rgba(255,255,255,0.15);">
+      <div class="section-label" style="color: var(--amz-orange);">Ready to Join Amazon</div>
+      <h2 style="color: white;">Customer-Obsessed. Data-First. Ready Now.</h2>
+      <p style="color: rgba(255,255,255,0.7);">UAE resident · Own visa · Dubai/Abu Dhabi · Immediate availability<br>Business Intelligence Engineer Intern 2026 · Job ID: 10392627 · AWS EMEA SARL (Abu Dhabi Branch)</p>
+      <div>
+        <a href="mailto:georgevjr03@gmail.com" class="cta-btn">georgevjr03@gmail.com</a>
+        <a href="tel:+971509382514" class="cta-btn secondary">+971 50 938 2514</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>George Varughese</strong> · Business Intelligence Engineer Internship 2026 · Amazon UAE<br>
+  <span style="font-size:13px; opacity:0.6;">Job ID: 10392627 · AWS EMEA SARL (Abu Dhabi Branch) · georgevjr03@gmail.com · +971 50 938 2514</span>
+</footer>
+
+</body>
+</html>
